@@ -38,7 +38,7 @@ body[data-board="wood"]{
   --cta:linear-gradient(135deg,#d0814a,#a8542c);--cta-tx:#fff;--knob:#fff;
   --board:radial-gradient(125% 105% at 20% 0%,#f5dfb9 0%,#eacb98 45%,#d9ae7a 100%);
   --board-tex:repeating-linear-gradient(94deg,rgba(150,104,56,.11) 0 1px,transparent 1px 7px),repeating-linear-gradient(3deg,rgba(150,104,56,.07) 0 1px,transparent 1px 16px);
-  --board-line:rgba(92,60,28,.52);--board-frame:rgba(92,60,28,.3);
+  --board-line:rgba(88,56,24,.56);--board-frame:rgba(88,56,24,.32);
   --board-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -20px 36px rgba(150,104,56,.15),inset 0 0 0 1px rgba(120,80,40,.10);
   --wrap:linear-gradient(158deg,#cc9560 0%,#ab7648 46%,#8c5b33 100%);
   --wrap-brd:rgba(92,60,30,.38);--wrap-shadow:0 16px 34px rgba(126,88,48,.26),inset 0 1px 0 rgba(255,238,210,.55),inset 0 -2px 6px rgba(60,36,16,.3);
@@ -55,7 +55,7 @@ body[data-board="marble"]{
   --cta:linear-gradient(135deg,#c9a464,#95733a);--cta-tx:#fff;--knob:#fff;
   --board:radial-gradient(130% 112% at 22% 0%,#ffffff 0%,#f8f7f4 44%,#e9e7e1 100%);
   --board-tex:linear-gradient(116deg,transparent 29%,rgba(120,132,152,.17) 30%,transparent 31.8%),linear-gradient(97deg,transparent 57%,rgba(150,150,168,.14) 58%,transparent 59.6%),linear-gradient(158deg,transparent 73%,rgba(120,132,152,.11) 74%,transparent 75.6%),linear-gradient(64deg,transparent 41%,rgba(140,150,170,.09) 42%,transparent 43%);
-  --board-line:rgba(88,98,116,.44);--board-frame:rgba(88,98,116,.22);
+  --board-line:rgba(80,90,108,.48);--board-frame:rgba(80,90,108,.24);
   --board-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -22px 40px rgba(120,130,150,.13),inset 0 0 0 1px rgba(160,150,120,.14);
   --wrap:linear-gradient(150deg,#fdfcf8 0%,#eee9dc 48%,#d9cfb8 100%);
   --wrap-brd:rgba(170,148,100,.5);--wrap-shadow:0 16px 36px rgba(60,72,96,.16),inset 0 1px 0 #fff,inset 0 -2px 6px rgba(150,135,100,.28);
@@ -246,7 +246,7 @@ body[data-board="neon"] .klogo{filter:drop-shadow(0 0 12px rgba(124,231,255,.4))
 .swatch i{position:absolute;width:9px;height:9px;border-radius:50%;top:38%;z-index:3}
 .swatch i.b{left:20%;background:var(--black-stone);box-shadow:0 1px 3px rgba(0,0,0,.35)}
 .swatch i.w{left:56%;top:62%;background:var(--white-stone);box-shadow:0 1px 3px rgba(0,0,0,.25),0 0 0 1px rgba(120,100,70,.2)}
-.swatch.wd{background:radial-gradient(120% 100% at 20% 0%,#f7e3c2,#e2bd8b);--sl:rgba(94,63,30,.4);
+.swatch.wd{background:linear-gradient(150deg,#f5dcb0,#dcae76);--sl:rgba(94,63,30,.42);
   box-shadow:inset 0 0 0 1px rgba(120,80,40,.3)}
 .swatch.wd::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(94deg,rgba(150,104,56,.12) 0 1px,transparent 1px 6px)}
 .swatch.mb{background:radial-gradient(120% 100% at 20% 0%,#ffffff,#eae8e2);--sl:rgba(90,100,118,.42);
@@ -351,7 +351,7 @@ body[data-board="neon"] .board-sheen{background:radial-gradient(70% 60% at 30% 1
 .layer{position:absolute;inset:0;pointer-events:none;z-index:2}
 #forbidLayer{z-index:4}#winSvg{z-index:5}
 
-.stone{position:absolute;width:5.7333%;aspect-ratio:1/1;border-radius:50%;transform:translate(-50%,-50%);will-change:transform}
+.stone{position:absolute;width:6%;aspect-ratio:1/1;border-radius:50%;transform:translate(-50%,-50%);will-change:transform}
 .stone::before{content:"";position:absolute;left:19%;top:11%;width:36%;height:27%;border-radius:50%;
   background:var(--spec);filter:blur(1px);transform:rotate(-22deg);pointer-events:none}
 .stone.black{background:var(--black-stone);box-shadow:var(--sb)}
@@ -364,10 +364,10 @@ body[data-board="neon"] .board-sheen{background:radial-gradient(70% 60% at 30% 1
 .stone.win::after{content:"";position:absolute;inset:-20%;border-radius:50%;border:2px solid var(--win);animation:winRing 1.5s ease-out infinite}
 @keyframes winGlow{0%,100%{filter:drop-shadow(0 0 3px rgba(var(--winGlow),.55))}50%{filter:drop-shadow(0 0 12px rgba(var(--winGlow),1))}}
 @keyframes winRing{0%{transform:scale(.8);opacity:.95}100%{transform:scale(1.4);opacity:0}}
-.ripple{position:absolute;width:5.7333%;aspect-ratio:1/1;border-radius:50%;transform:translate(-50%,-50%);
+.ripple{position:absolute;width:6%;aspect-ratio:1/1;border-radius:50%;transform:translate(-50%,-50%);
   border:2px solid rgba(var(--glow),.85);animation:rip .6s cubic-bezier(.2,.7,.3,1) forwards}
 @keyframes rip{0%{opacity:.85;transform:translate(-50%,-50%) scale(.4)}100%{opacity:0;transform:translate(-50%,-50%) scale(3)}}
-.ghost{position:absolute;width:5.7333%;aspect-ratio:1/1;border-radius:50%;transform:translate(-50%,-50%);opacity:var(--ghost-a);animation:ghostIn .18s ease both}
+.ghost{position:absolute;width:6%;aspect-ratio:1/1;border-radius:50%;transform:translate(-50%,-50%);opacity:var(--ghost-a);animation:ghostIn .18s ease both}
 .ghost.black{background:var(--black-stone);box-shadow:0 0 0 1.6px rgba(var(--glow),.9),0 0 18px rgba(var(--glow),.5)}
 .ghost.white{background:var(--white-stone);box-shadow:0 0 0 1.6px rgba(var(--glow),.9),0 0 18px rgba(var(--glow),.5)}
 @keyframes ghostIn{from{opacity:0;transform:translate(-50%,-50%) scale(.6)}to{opacity:var(--ghost-a);transform:translate(-50%,-50%) scale(1)}}
@@ -1030,11 +1030,11 @@ function buildGrid(){
     const c = i + 0.5;
     const v = document.createElementNS(ns, 'line');
     v.setAttribute('x1', c); v.setAttribute('y1', 0.5); v.setAttribute('x2', c); v.setAttribute('y2', N - 0.5);
-    v.setAttribute('stroke', 'var(--board-line)'); v.setAttribute('stroke-width', '0.024');
+    v.setAttribute('stroke', 'var(--board-line)'); v.setAttribute('stroke-width', '0.028');
     frag.appendChild(v);
     const h = document.createElementNS(ns, 'line');
     h.setAttribute('x1', 0.5); h.setAttribute('y1', c); h.setAttribute('x2', N - 0.5); h.setAttribute('y2', c);
-    h.setAttribute('stroke', 'var(--board-line)'); h.setAttribute('stroke-width', '0.024');
+    h.setAttribute('stroke', 'var(--board-line)'); h.setAttribute('stroke-width', '0.028');
     frag.appendChild(h);
   }
   const frame = document.createElementNS(ns, 'rect');
@@ -1046,7 +1046,7 @@ function buildGrid(){
   [[3,3],[11,3],[3,11],[11,11],[7,7]].forEach(([x,y]) => {
     const d = document.createElementNS(ns, 'circle');
     d.setAttribute('cx', x + 0.5); d.setAttribute('cy', y + 0.5);
-    d.setAttribute('r', y === 7 ? 0.072 : 0.062);
+    d.setAttribute('r', y === 7 ? 0.085 : 0.072);
     d.setAttribute('fill', 'var(--board-line)');
     frag.appendChild(d);
   });
