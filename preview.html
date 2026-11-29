@@ -36,9 +36,9 @@ body[data-board="wood"]{
   --btn:rgba(255,255,255,.6);--btn-on:rgba(180,101,58,.14);--btn-on-brd:rgba(180,101,58,.5);
   --good:#3f7d54;--bad:#c74a3c;--shadow:0 16px 38px rgba(128,92,52,.13);
   --cta:linear-gradient(135deg,#d0814a,#a8542c);--cta-tx:#fff;--knob:#fff;
-  --board:radial-gradient(125% 105% at 20% 0%,#f8e8cd 0%,#efd6ac 45%,#e2bd8b 100%);
+  --board:radial-gradient(125% 105% at 20% 0%,#f5dfb9 0%,#eacb98 45%,#d9ae7a 100%);
   --board-tex:repeating-linear-gradient(94deg,rgba(150,104,56,.11) 0 1px,transparent 1px 7px),repeating-linear-gradient(3deg,rgba(150,104,56,.07) 0 1px,transparent 1px 16px);
-  --board-line:rgba(94,63,30,.46);--board-frame:rgba(94,63,30,.26);
+  --board-line:rgba(92,60,28,.52);--board-frame:rgba(92,60,28,.3);
   --board-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -20px 36px rgba(150,104,56,.15),inset 0 0 0 1px rgba(120,80,40,.10);
   --wrap:linear-gradient(158deg,#cc9560 0%,#ab7648 46%,#8c5b33 100%);
   --wrap-brd:rgba(92,60,30,.38);--wrap-shadow:0 16px 34px rgba(126,88,48,.26),inset 0 1px 0 rgba(255,238,210,.55),inset 0 -2px 6px rgba(60,36,16,.3);
@@ -383,6 +383,16 @@ body[data-board="neon"] .board-sheen{background:radial-gradient(70% 60% at 30% 1
 
 .hint{text-align:center;font-size:11px;color:var(--muted);margin:0;min-height:15px;font-weight:700;letter-spacing:-.1px;flex:none}
 .hint b{color:var(--accent);font-weight:900}
+.talk{display:flex;flex-direction:column;gap:4px;padding:8px 10px;border-radius:16px;overflow-y:auto;flex:1 1 0;min-height:56px;scrollbar-width:none}
+.talk::-webkit-scrollbar{display:none}
+.talk:empty::after{content:"착수하면 캐릭터가 한마디 합니다";margin:auto;font-size:10px;font-weight:700;color:var(--muted);opacity:.7}
+.tline{display:flex;align-items:center;gap:6px;font-size:10.5px;font-weight:700;color:var(--text);animation:talkIn .25s ease both}
+.tline .tav{width:20px;height:20px;border-radius:50%;overflow:hidden;flex:none;box-shadow:0 1px 3px rgba(80,60,35,.2)}
+.tline .tav svg{width:100%;height:100%;display:block}
+.tline b{font-size:9.5px;font-weight:900;color:var(--muted);flex:none}
+.tline .tt{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tline.sys{justify-content:center;color:var(--muted);font-size:9.5px;font-weight:800;letter-spacing:-.02em}
+@keyframes talkIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 .infobar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;border-radius:15px;
   font-size:11px;font-weight:800;color:var(--muted);flex:none;letter-spacing:-.05em}
 .infobar .chip{display:inline-flex;align-items:center;gap:5px;padding:3px 8px;border-radius:99px;background:var(--btn);
@@ -599,6 +609,8 @@ body[data-board="neon"] .modal{background:rgba(3,5,10,.62)}
       </div>
 
       <p class="hint" id="hintText">조준한 뒤 한 번 더 탭하세요</p>
+
+      <div class="talk glass" id="talk" aria-live="polite"></div>
 
       <div class="infobar glass">
         <span id="infoMode">AI 대전 · 보통</span>
@@ -848,13 +860,14 @@ const CHARS = {
       <circle cx="50" cy="99" r="35" fill="#C4741F" opacity=".14"/>
       <path d="M28 44C15 40 12 54 22 60 12 66 18 78 30 76Z" fill="url(#mn@)" opacity=".85"/>
       <path d="M72 44C85 40 88 54 78 60 88 66 82 78 70 76Z" fill="url(#mn@)" opacity=".85"/>
-      <path d="M36 30C33 18 38 11 43 8c0 8 4 12 8 15" fill="none" stroke="#C98A3A" stroke-width="4.4" stroke-linecap="round"/>
-      <path d="M64 30C67 18 62 11 57 8c0 8-4 12-8 15" fill="none" stroke="#C98A3A" stroke-width="4.4" stroke-linecap="round"/>
+      <path d="M35 29C28 21 30 12 38 9" fill="none" stroke="#C98A3A" stroke-width="5" stroke-linecap="round"/>
+      <path d="M65 29C72 21 70 12 62 9" fill="none" stroke="#C98A3A" stroke-width="5" stroke-linecap="round"/>
       <path d="M50 25c18.6 0 30.4 14 30.4 29.6C80.4 71.4 66.6 84 50 84S19.6 71.4 19.6 54.6C19.6 39 31.4 25 50 25Z" fill="url(#fu@)"/>
       <ellipse cx="50" cy="67" rx="15" ry="11.5" fill="#FFF0C8"/>
       <ellipse cx="45" cy="63" rx="2.2" ry="1.6" fill="#8A5A1E"/>
       <ellipse cx="55" cy="63" rx="2.2" ry="1.6" fill="#8A5A1E"/>
       <path d="M43 70q7 5 14 0" stroke="#A96A22" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+      <path d="M45.8 71.6l1.5 3.4 1.5-3.4zM51.2 71.6l1.5 3.4 1.5-3.4z" fill="#fffdf5"/>
       <ellipse cx="37" cy="52" rx="6.4" ry="5.6" fill="#fff"/>
       <ellipse cx="63" cy="52" rx="6.4" ry="5.6" fill="#fff"/>
       <circle cx="37.4" cy="52.4" r="3.4" fill="#2E8B62"/>
@@ -941,6 +954,7 @@ const lookBtn = $('#lookBtn'), metaTheme = $('#metaTheme');
 const fMe = $('#fMe'), fFoe = $('#fFoe'), avaMe = $('#avaMe'), avaFoe = $('#avaFoe');
 const nameMe = $('#nameMe'), nameFoe = $('#nameFoe'), titleMe = $('#titleMe'), titleFoe = $('#titleFoe');
 const stMe = $('#stMe'), stFoe = $('#stFoe'), bubMe = $('#bubMe'), bubFoe = $('#bubFoe');
+const talkEl = $('#talk');
 
 /* =========================================================
    SVG · 픽커 렌더
@@ -1391,11 +1405,27 @@ const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
 
 function say(who, text, dur){
   const el = (who === 'me') ? bubMe : bubFoe;
-  if (!el) return;
-  el.textContent = text;
-  el.classList.add('show');
-  clearTimeout(el._timer);
-  el._timer = setTimeout(() => el.classList.remove('show'), dur || 2200);
+  if (el){
+    el.textContent = text;
+    el.classList.add('show');
+    clearTimeout(el._timer);
+    el._timer = setTimeout(() => el.classList.remove('show'), dur || 2200);
+  }
+  pushTalk(who, text);
+}
+function pushTalk(who, text){
+  if (!talkEl || !G) return;
+  const row = document.createElement('div');
+  row.className = 'tline' + (who === 'sys' ? ' sys' : '');
+  if (who === 'sys'){
+    row.textContent = text;
+  } else {
+    const key = (who === 'me') ? G.meKey : G.foeKey;
+    row.innerHTML = '<span class="tav">' + charSvg(key) + '</span><b>' + CHARS[key].short + '</b><span class="tt">' + text + '</span>';
+  }
+  talkEl.appendChild(row);
+  while (talkEl.children.length > 14) talkEl.removeChild(talkEl.firstChild);
+  talkEl.scrollTop = talkEl.scrollHeight;
 }
 function clearBubbles(){
   [bubMe, bubFoe].forEach((el) => { clearTimeout(el._timer); el.classList.remove('show'); });
@@ -1509,6 +1539,7 @@ function newGame(){
   clearAimEls();
   clearBubbles();
   seatCharacters();
+  if (talkEl){ talkEl.innerHTML = ''; pushTalk('sys', CHARS[G.meKey].name + ' vs ' + CHARS[G.foeKey].name + ' · 대국 시작'); }
   renderForbidden();
   updateVS(); updateHint(); updateInfobar();
   if (prefs.mode === 'ai' && prefs.humanColor === 2) setTimeout(maybeAI, 420);
