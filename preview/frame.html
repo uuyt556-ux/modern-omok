@@ -14,13 +14,14 @@
 </head>
 <body>
 <div class="stage">
-  <iframe id="phone" src="../index.html" title="modern omok phone preview"></iframe>
+  <iframe id="phone" title="modern omok phone preview"></iframe>
   <div id="log">console error capture: <b id="cnt">0</b>
 <span id="errs"></span></div>
 </div>
 <script>
 window.__errs = [];
 var f = document.getElementById('phone');
+f.src = '../index.html?t=' + Date.now();
 function paint(){
   document.getElementById('cnt').textContent = window.__errs.length;
   document.getElementById('errs').textContent = window.__errs.length ? '\n' + window.__errs.join('\n') : '';
