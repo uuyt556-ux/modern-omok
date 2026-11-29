@@ -64,7 +64,8 @@ body[data-theme="wood"] .aurora span:nth-child(3){background:#e6c9a3;opacity:.55
 @keyframes float{0%,100%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(0,26px,0) scale(1.08)}}
 
 /* ---------- shell ---------- */
-.app{position:relative;z-index:1;max-width:480px;margin:0 auto;padding:calc(12px + env(safe-area-inset-top)) 14px calc(18px + env(safe-area-inset-bottom))}
+.app{position:relative;z-index:1;max-width:480px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column;padding:calc(12px + env(safe-area-inset-top)) 14px calc(16px + env(safe-area-inset-bottom))}
+.app main{display:flex;flex-direction:column;flex:1}
 .topbar{display:flex;align-items:center;justify-content:space-between;padding:4px 4px 12px}
 .brand{display:flex;align-items:center;gap:10px}
 .logo{width:36px;height:36px;border-radius:12px;background:linear-gradient(140deg,var(--accent),var(--accent2));display:grid;place-items:center;box-shadow:0 6px 18px rgba(var(--glow),.35)}
@@ -78,12 +79,14 @@ body[data-theme="wood"] .aurora span:nth-child(3){background:#e6c9a3;opacity:.55
 
 /* ---------- glass ---------- */
 .glass{background:var(--glass);border:1px solid var(--brd);border-radius:var(--r);backdrop-filter:blur(20px) saturate(150%);-webkit-backdrop-filter:blur(20px) saturate(150%);box-shadow:var(--shadow)}
-.screen{animation:screenIn .38s cubic-bezier(.2,.8,.2,1)}
+.screen{animation:screenIn .38s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;flex:1}
+#setupScreen{justify-content:center}
 @keyframes screenIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 
 /* ---------- setup ---------- */
 .card{padding:18px}
 .setup{padding:20px 18px 18px}
+.setup.card{flex:none}
 .setup-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:16px}
 .setup-head h2{margin:0;font-size:20px;letter-spacing:-.4px;font-weight:800}
 .setup-head p{margin:0;font-size:11.5px;color:var(--muted);font-weight:600}
@@ -117,13 +120,13 @@ body[data-theme="wood"] .cta{color:#241d14;background:linear-gradient(135deg,#d9
 .foot{text-align:center;font-size:11px;color:var(--muted);margin:14px 0 4px;letter-spacing:.02em;opacity:.8}
 
 /* ---------- game ---------- */
-.statusbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 15px;border-radius:20px;margin-bottom:10px}
+.statusbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 15px;border-radius:20px;margin-bottom:10px;flex:none}
 .turn{display:flex;align-items:center;gap:10px;min-width:0}
-.turn .dot{width:16px;height:16px;box-shadow:0 0 0 1px rgba(255,255,255,.16),0 0 12px rgba(var(--glow),.0)}
+.turn .dot{width:16px;height:16px;box-shadow:0 0 0 1.5px rgba(255,255,255,.34),0 0 12px rgba(var(--glow),.35)}
 .turn b{display:block;font-size:14px;font-weight:800;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .turn .sub{margin-top:1px;font-size:10.5px;white-space:nowrap}
 .meta{font-size:11.5px;font-weight:700;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums;letter-spacing:.02em}
-.board-wrap{padding:7px;border-radius:30px}
+.board-wrap{padding:7px;border-radius:30px;flex:none}
 .board{position:relative;width:100%;aspect-ratio:1/1;border-radius:24px;background:var(--board);overflow:hidden;touch-action:manipulation;box-shadow:var(--board-shadow);user-select:none;-webkit-user-select:none}
 .board::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:var(--grain);background-image:repeating-linear-gradient(93deg,rgba(0,0,0,.05) 0 1px,transparent 1px 8px),repeating-linear-gradient(2deg,rgba(0,0,0,.035) 0 1px,transparent 1px 13px);mix-blend-mode:multiply}
 .board-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
@@ -147,8 +150,8 @@ body[data-theme="wood"] .cta{color:#241d14;background:linear-gradient(135deg,#d9
 .ripple{position:absolute;width:5.7333%;aspect-ratio:1/1;border-radius:50%;transform:translate(-50%,-50%);border:2px solid rgba(var(--glow),.9);animation:rip .6s cubic-bezier(.2,.7,.3,1) forwards}
 @keyframes rip{0%{opacity:.85;transform:translate(-50%,-50%) scale(.4)}100%{opacity:0;transform:translate(-50%,-50%) scale(3)}}
 .ghost{position:absolute;width:5.7333%;aspect-ratio:1/1;border-radius:50%;transform:translate(-50%,-50%);opacity:.5;animation:ghostIn .18s ease both}
-.ghost.black{background:var(--black-stone);box-shadow:0 0 0 1px rgba(var(--glow),.6),0 0 18px rgba(var(--glow),.45)}
-.ghost.white{background:var(--white-stone);box-shadow:0 0 0 1px rgba(var(--glow),.6),0 0 18px rgba(var(--glow),.45)}
+.ghost.black{background:radial-gradient(circle at 32% 26%,#8f9bbd 0%,#4a546f 50%,#1b2133 100%);box-shadow:0 0 0 1.5px var(--accent),0 0 20px rgba(var(--glow),.55)}
+.ghost.white{background:var(--white-stone);box-shadow:0 0 0 1.5px var(--accent),0 0 20px rgba(var(--glow),.55)}
 @keyframes ghostIn{from{opacity:0;transform:translate(-50%,-50%) scale(.6)}to{opacity:.5;transform:translate(-50%,-50%) scale(1)}}
 .aim-ring{position:absolute;width:8.6%;aspect-ratio:1/1;border-radius:50%;border:1.5px dashed rgba(var(--glow),.85);transform:translate(-50%,-50%);animation:ringSpin 6s linear infinite,ringPulse 1.2s ease-in-out infinite;pointer-events:none}
 @keyframes ringSpin{to{transform:translate(-50%,-50%) rotate(360deg)}}
@@ -157,9 +160,14 @@ body[data-theme="wood"] .cta{color:#241d14;background:linear-gradient(135deg,#d9
 .tapring{position:absolute;width:9%;aspect-ratio:1/1;border-radius:50%;transform:translate(-50%,-50%);border:2px solid var(--bad);animation:rip .5s ease-out forwards;z-index:6}
 .win-line{stroke:url(#gWin);stroke-width:.1;stroke-linecap:round;fill:none;stroke-dasharray:24;stroke-dashoffset:24;animation:draw 0.6s .15s cubic-bezier(.3,.8,.3,1) forwards;filter:drop-shadow(0 0 5px rgba(var(--glow),.95))}
 @keyframes draw{to{stroke-dashoffset:0}}
-.hint{text-align:center;font-size:11.5px;color:var(--muted);margin:10px 0 12px;min-height:16px;font-weight:600;letter-spacing:-.1px}
+.hint{text-align:center;font-size:11.5px;color:var(--muted);margin:10px 0 10px;min-height:16px;font-weight:600;letter-spacing:-.1px;flex:none}
 .hint b{color:var(--accent);font-weight:800}
-.controls{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.infobar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;border-radius:16px;font-size:11.5px;font-weight:700;color:var(--muted);flex:none;letter-spacing:-.05em}
+.infobar .chip{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:99px;background:var(--btn);border:1px solid var(--brd);font-size:10.5px;font-weight:700;color:var(--text);white-space:nowrap}
+.infobar .chip .dot{width:8px;height:8px}
+.infobar .chip.off{opacity:.45;text-decoration:line-through}
+.infobar .chips{display:flex;gap:6px;align-items:center}
+.controls{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;flex:none;margin-top:auto;padding-top:12px}
 .ctrl{padding:13px 6px;border-radius:16px;border:1px solid var(--brd);background:var(--glass);color:var(--text);font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;transition:transform .15s,background .2s;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 .ctrl:active{transform:scale(.96);background:var(--btn-on)}
 .ctrl:disabled{opacity:.35;cursor:default}
@@ -285,6 +293,14 @@ body[data-theme="wood"] .modal-emblem{background:linear-gradient(140deg,#e2ac7c,
       </div>
 
       <p class="hint" id="hintText">조준한 뒤 한 번 더 탭하세요</p>
+
+      <div class="infobar glass" id="infobar">
+        <span id="infoMode">AI 대전 · 보통</span>
+        <span class="chips">
+          <span class="chip" id="chipRenju"><i class="dot black"></i>렌주룰 ON</span>
+          <span class="chip" id="chipAim">2단계 ON</span>
+        </span>
+      </div>
       <div class="controls">
         <button class="ctrl" id="undoBtn" type="button">↶ 무르기</button>
         <button class="ctrl" id="restartBtn" type="button">다시 시작</button>
@@ -365,11 +381,11 @@ function buildGrid(){
     const c = i + 0.5;
     const v = document.createElementNS(ns,'line');
     v.setAttribute('x1',c); v.setAttribute('y1',0.5); v.setAttribute('x2',c); v.setAttribute('y2',N-0.5);
-    v.setAttribute('stroke','var(--board-line)'); v.setAttribute('stroke-width','0.022');
+    v.setAttribute('stroke','var(--board-line)'); v.setAttribute('stroke-width','0.026');
     frag.appendChild(v);
     const h = document.createElementNS(ns,'line');
     h.setAttribute('x1',0.5); h.setAttribute('y1',c); h.setAttribute('x2',N-0.5); h.setAttribute('y2',c);
-    h.setAttribute('stroke','var(--board-line)'); h.setAttribute('stroke-width','0.022');
+    h.setAttribute('stroke','var(--board-line)'); h.setAttribute('stroke-width','0.026');
     frag.appendChild(h);
   }
   // 외곽 살짝 굵게
@@ -789,6 +805,20 @@ function updateMeta(){
   metaText.textContent = G.moves.length + '수 · ' + formatTime(total) + (G.over ? '' : ' · ' + formatTime(turnT));
 }
 
+function updateInfobar(){
+  if (!G) return;
+  const names = { easy:'입문', normal:'보통', hard:'고수' };
+  $('#infoMode').textContent = prefs.mode === 'pvp'
+    ? '2인 대전 · 같은 화면'
+    : 'AI 대전 · ' + (names[prefs.difficulty] || '보통');
+  const r = $('#chipRenju');
+  r.className = 'chip' + (prefs.renju ? '' : ' off');
+  r.innerHTML = '<i class="dot black"></i>렌주룰 ' + (prefs.renju ? 'ON' : 'OFF');
+  const a = $('#chipAim');
+  a.className = 'chip' + (prefs.twoStep ? '' : ' off');
+  a.textContent = '2단계 ' + (prefs.twoStep ? 'ON' : 'OFF');
+}
+
 function updateHint(){
   if (!G) return;
   if (G.over){ hintText.innerHTML = '대국이 끝났습니다 · <b>다시 시작</b>으로 새 판'; return; }
@@ -827,7 +857,7 @@ function newGame(){
   stoneMap.clear();
   clearAimEls();
   renderForbidden();
-  updateStatus(); updateHint(); updateMeta();
+  updateStatus(); updateHint(); updateMeta(); updateInfobar();
   if (prefs.mode === 'ai' && prefs.humanColor === 2) setTimeout(maybeAI, 420);
 }
 
@@ -1055,7 +1085,7 @@ startBtn.addEventListener('click', () => {
 resumeBtn.addEventListener('click', () => {
   setupScreen.hidden = true;
   gameScreen.hidden = false;
-  updateStatus(); updateHint(); updateMeta();
+  updateStatus(); updateHint(); updateMeta(); updateInfobar();
 });
 
 setupBtn.addEventListener('click', () => {
