@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>K오목 · 390×844 검수 화면</title>
+<style>
+  html,body{margin:0;background:#1b1d22;font-family:system-ui,"Apple SD Gothic Neo",sans-serif}
+  .stage{display:flex;gap:18px;padding:14px;align-items:flex-start}
+  #wrap{width:390px;height:844px;border-radius:16px;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,.5);background:#000;flex:none}
+  iframe{width:390px;height:844px;border:0;display:block}
+  #log{color:#dfe3ea;font:12px/1.6 ui-monospace,Menlo,monospace;max-width:560px;white-space:pre-wrap}
+  #log b{color:#7ce7ff}
+  .ok{color:#5eead4}
+  .bad{color:#fb7185}
+</style>
+</head>
+<body>
+<div class="stage">
+  <div id="wrap"><iframe id="phone" title="K오목 390x844"></iframe></div>
+  <div id="log">오류 수집: <b id="cnt">…</b>
+<span id="errs"></span>
+<span id="note" style="color:#8b93a7">(검수용 화면 · frame.html?src=preview.html)</span></div>
+</div>
+<script>
+var q = new URLSearchParams(location.search);
+var src = q.get('src') || 'index.html';
+var f = document.getElementById('phone');
+var cnt = document.getElementById('cnt'), errs = document.getElementById('errs');
+function paint(list){
+  cnt.textContent = list.length + '건';
+  cnt.className = list.length ? 'bad' : 'ok';
+  errs.className = list.length ? 'bad' : '';
+  errs.textContent = list.length ? '\n' + list.join('\n') : ' 없음';
+}
+f.addEventListener('load', function(){
+  setTimeout(function(){
+    try { paint((f.contentWindow.__omokErr || []).slice()); }
+    catch(e){ errs.textContent = 'iframe 읽기 실패: ' + e.message; }
+  }, 400);
+});
+f.src = src + '?t=' + Date.now();
+window.__readErr = function(){
+  try { return (f.contentWindow.__omokErr || []).slice(); } catch(e){ return ['read fail: ' + e.message]; }
+};
+</script>
+</body>
+</html>
