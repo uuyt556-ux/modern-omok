@@ -100,32 +100,32 @@ body[data-board="neon"]{
    2. 바둑돌 테마
    ============================================================ */
 body[data-stone="classic"]{
-  --black-stone:radial-gradient(circle at 33% 24%,#8b919c 0%,#3a3f48 26%,#1a1d22 62%,#07080b 100%);
+  --black-stone:radial-gradient(circle at 33% 22%,#aeb6c2 0%,#4a505a 20%,#20242a 58%,#07080b 100%);
   --white-stone:radial-gradient(circle at 33% 24%,#ffffff 0%,#fdf9f0 46%,#e7dcc6 78%,#cfc2a8 100%);
   --sb:0 4px 9px rgba(40,28,14,.42),inset 0 1px 1px rgba(255,255,255,.28),inset 0 -2px 4px rgba(0,0,0,.55),0 0 0 1px rgba(0,0,0,.42);
   --sw:0 4px 9px rgba(40,28,14,.28),inset 0 1px 1px rgba(255,255,255,.9),inset 0 -2px 4px rgba(150,130,95,.35),0 0 0 1px rgba(120,100,70,.35);
-  --mark:#ff6a2c;--markGlow:255,106,44;--ghost-a:.55;
+  --mark:#ff6a2c;--markGlow:255,106,44;--ghost-a:.55;--spec:rgba(255,255,255,.45);
 }
 body[data-stone="gem"]{
   --black-stone:radial-gradient(circle at 34% 24%,#ffb3b8 0%,#f0455c 22%,#c2102c 58%,#6d0517 100%);
   --white-stone:radial-gradient(circle at 34% 24%,#cfe6ff 0%,#57a0ff 22%,#1f56d8 58%,#0a2470 100%);
   --sb:0 4px 10px rgba(120,10,30,.4),inset 0 1px 1px rgba(255,255,255,.65),inset 0 -3px 6px rgba(60,0,15,.6),0 0 0 1px rgba(150,10,35,.55);
   --sw:0 4px 10px rgba(10,30,110,.35),inset 0 1px 1px rgba(255,255,255,.7),inset 0 -3px 6px rgba(5,20,70,.55),0 0 0 1px rgba(20,50,140,.5);
-  --mark:#fff6cf;--markGlow:255,235,150;--ghost-a:.5;
+  --mark:#fff6cf;--markGlow:255,235,150;--ghost-a:.5;--spec:rgba(255,255,255,.6);
 }
 body[data-stone="macaron"]{
   --black-stone:radial-gradient(circle at 33% 24%,#ffffff 0%,#c9f5de 30%,#8fe2bd 66%,#5ec79c 100%);
   --white-stone:radial-gradient(circle at 33% 24%,#fffdfd 0%,#ffd3cf 30%,#ffa8ac 66%,#f9838d 100%);
   --sb:0 4px 9px rgba(80,120,100,.3),inset 0 1px 1px rgba(255,255,255,.95),inset 0 -2px 4px rgba(70,150,120,.4),0 0 0 1px rgba(90,170,140,.4);
   --sw:0 4px 9px rgba(140,80,90,.25),inset 0 1px 1px rgba(255,255,255,.95),inset 0 -2px 4px rgba(200,110,120,.4),0 0 0 1px rgba(220,140,150,.45);
-  --mark:#2c4a3f;--markGlow:44,74,63;--ghost-a:.6;
+  --mark:#2c4a3f;--markGlow:44,74,63;--ghost-a:.6;--spec:rgba(255,255,255,.7);
 }
 body[data-stone="neon"]{
   --black-stone:radial-gradient(circle at 34% 26%,#6ff3ff 0%,#1fb6d8 24%,#0b4c66 58%,#020f18 100%);
   --white-stone:radial-gradient(circle at 34% 26%,#ffffff 0%,#f6b6ff 26%,#b25cf0 60%,#3c0a63 100%);
   --sb:0 0 14px rgba(111,243,255,.55),0 3px 8px rgba(0,0,0,.5),inset 0 0 8px rgba(111,243,255,.45),0 0 0 1px rgba(111,243,255,.6);
   --sw:0 0 14px rgba(246,182,255,.5),0 3px 8px rgba(0,0,0,.45),inset 0 0 8px rgba(246,182,255,.4),0 0 0 1px rgba(246,182,255,.55);
-  --mark:#7ce7ff;--markGlow:124,231,255;--ghost-a:.55;
+  --mark:#7ce7ff;--markGlow:124,231,255;--ghost-a:.55;--spec:rgba(160,245,255,.55);
 }
 
 /* ============================================================
@@ -352,6 +352,8 @@ body[data-board="neon"] .board-sheen{background:radial-gradient(70% 60% at 30% 1
 #forbidLayer{z-index:4}#winSvg{z-index:5}
 
 .stone{position:absolute;width:5.7333%;aspect-ratio:1/1;border-radius:50%;transform:translate(-50%,-50%);will-change:transform}
+.stone::before{content:"";position:absolute;left:19%;top:11%;width:36%;height:27%;border-radius:50%;
+  background:var(--spec);filter:blur(1px);transform:rotate(-22deg);pointer-events:none}
 .stone.black{background:var(--black-stone);box-shadow:var(--sb)}
 .stone.white{background:var(--white-stone);box-shadow:var(--sw)}
 .stone.pop{animation:stoneIn .28s cubic-bezier(.18,.85,.3,1.35) both}
@@ -383,7 +385,7 @@ body[data-board="neon"] .board-sheen{background:radial-gradient(70% 60% at 30% 1
 
 .hint{text-align:center;font-size:11px;color:var(--muted);margin:0;min-height:15px;font-weight:700;letter-spacing:-.1px;flex:none}
 .hint b{color:var(--accent);font-weight:900}
-.talk{display:flex;flex-direction:column;gap:4px;padding:8px 10px;border-radius:16px;overflow-y:auto;flex:1 1 0;min-height:56px;scrollbar-width:none}
+.talk{display:flex;flex-direction:column;justify-content:flex-end;gap:4px;padding:8px 10px;border-radius:16px;overflow-y:auto;flex:1 1 0;min-height:56px;scrollbar-width:none}
 .talk::-webkit-scrollbar{display:none}
 .talk:empty::after{content:"착수하면 캐릭터가 한마디 합니다";margin:auto;font-size:10px;font-weight:700;color:var(--muted);opacity:.7}
 .tline{display:flex;align-items:center;gap:6px;font-size:10.5px;font-weight:700;color:var(--text);animation:talkIn .25s ease both}
@@ -392,6 +394,11 @@ body[data-board="neon"] .board-sheen{background:radial-gradient(70% 60% at 30% 1
 .tline b{font-size:9.5px;font-weight:900;color:var(--muted);flex:none}
 .tline .tt{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tline.sys{justify-content:center;color:var(--muted);font-size:9.5px;font-weight:800;letter-spacing:-.02em}
+.tline.mv{color:var(--muted);font-size:9.5px;font-weight:800;gap:5px;padding-left:2px}
+.tline.mv b{font-size:9px;color:var(--muted);opacity:.9}
+.tline .ms{width:8px;height:8px;border-radius:50%;flex:none}
+.tline .ms.b{background:var(--black-stone);box-shadow:0 0 0 1px rgba(0,0,0,.3)}
+.tline .ms.w{background:var(--white-stone);box-shadow:0 0 0 1px rgba(120,100,70,.45)}
 @keyframes talkIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 .infobar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;border-radius:15px;
   font-size:11px;font-weight:800;color:var(--muted);flex:none;letter-spacing:-.05em}
@@ -1413,6 +1420,17 @@ function say(who, text, dur){
   }
   pushTalk(who, text);
 }
+const COLS = 'ABCDEFGHIJKLMNO';
+const notate = (i) => COLS[i % N] + (((i / N) | 0) + 1);
+function pushMove(c, i){
+  if (!talkEl || !G) return;
+  const row = document.createElement('div');
+  row.className = 'tline mv';
+  row.innerHTML = '<b>' + G.moves.length + '수</b><i class="ms ' + (c === 1 ? 'b' : 'w') + '"></i><span class="tt">' + notate(i) + '</span>';
+  talkEl.appendChild(row);
+  while (talkEl.children.length > 20) talkEl.removeChild(talkEl.firstChild);
+  talkEl.scrollTop = talkEl.scrollHeight;
+}
 function pushTalk(who, text){
   if (!talkEl || !G) return;
   const row = document.createElement('div');
@@ -1568,6 +1586,7 @@ function doMove(i, c){
   G.turnStart = performance.now();
   clearAimEls();
   placeStoneVisual(mv);
+  pushMove(c, i);
   playPlace(c);
   if (navigator.vibrate) { try { navigator.vibrate(c === 1 ? 12 : 9); } catch(e){} }
 
