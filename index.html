@@ -168,9 +168,9 @@ body[data-theme="wood"] .cta{color:#241d14;background:linear-gradient(135deg,#d9
 .infobar .chip .dot{width:8px;height:8px}
 .infobar .chip.off{opacity:.45;text-decoration:line-through}
 .infobar .chips{display:flex;gap:6px;align-items:center}
-.gamestats{display:flex;justify-content:center;gap:16px;flex:none;margin-top:10px;padding:10px 0 2px;font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.01em}
+.gamestats{display:flex;justify-content:center;gap:16px;flex:none;margin-top:auto;padding:10px 0 2px;font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.01em}
 .gamestats b{color:var(--text);font-weight:800;font-size:12px;margin-left:2px}
-.controls{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;flex:none;margin-top:auto;padding-top:20px}
+.controls{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;flex:none;margin-top:0;padding-top:10px}
 .ctrl{padding:13px 6px;border-radius:16px;border:1px solid var(--brd);background:var(--glass);color:var(--text);font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;transition:transform .15s,background .2s;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 .ctrl:active{transform:scale(.96);background:var(--btn-on)}
 .ctrl:disabled{opacity:.35;cursor:default}
@@ -183,6 +183,9 @@ body[data-theme="wood"] .modal{background:rgba(60,42,24,.32)}
 body[data-theme="wood"] .modal-card{background:rgba(255,252,245,.95)}
 @keyframes pop{from{opacity:0;transform:scale(.9) translateY(12px)}to{opacity:1;transform:none}}
 .modal-emblem{width:64px;height:64px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(140deg,var(--accent),var(--accent2));box-shadow:0 10px 30px rgba(var(--glow),.45);font-size:30px;line-height:1}
+.emblem-stone{width:34px;height:34px;border-radius:50%;display:block}
+.emblem-stone.black{background:var(--black-stone);box-shadow:0 2px 8px rgba(0,0,0,.45),inset 0 1px 1px rgba(255,255,255,.3)}
+.emblem-stone.white{background:var(--white-stone);box-shadow:0 2px 8px rgba(0,0,0,.25)}
 body[data-theme="wood"] .modal-emblem{background:linear-gradient(140deg,#e2ac7c,#c47a4c)}
 .modal-card h2{margin:0;font-size:26px;letter-spacing:-.6px;font-weight:900}
 .modal-card p{margin:6px 0 0;font-size:12.5px}
@@ -940,12 +943,18 @@ function endGame(winner, line, reason){
     saveStats(); renderStats();
     statsLine = '승 <b>' + stats.win + '</b> · 패 <b>' + stats.lose + '</b> · 연승 <b>' + stats.streak + '</b>';
   } else {
-    statsLine = '같은 화면 2인 대전 · ' + G.moves.length + '수';
+    statsLine = (prefs.renju ? '렌주룰 ON' : '렌주룰 OFF') + ' · ' + G.moves.length + '수';
   }
 
   const humanWon = prefs.mode === 'ai' ? (winner === prefs.humanColor) : false;
   const isDraw = winner === 0;
-  modalEmblem.textContent = isDraw ? '🤝' : (prefs.mode === 'pvp' ? (winner === 1 ? '⚫' : '⚪') : (humanWon ? '🏆' : '💧'));
+  if (isDraw){
+    modalEmblem.innerHTML = '🤝';
+  } else if (prefs.mode === 'pvp'){
+    modalEmblem.innerHTML = '<span class="emblem-stone ' + (winner === 1 ? 'black' : 'white') + '"></span>';
+  } else {
+    modalEmblem.textContent = humanWon ? '🏆' : '🌙';
+  }
   modalTitle.textContent = isDraw ? '무승부' : (prefs.mode === 'pvp' ? (winner === 1 ? '흑 승리' : '백 승리') : (humanWon ? '승리!' : '패배'));
   modalSub.textContent = reason + ' · ' + G.moves.length + '수';
   modalStats.innerHTML = statsLine;
