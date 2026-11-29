@@ -144,9 +144,9 @@ body[data-theme="wood"] .cta{color:#241d14;background:linear-gradient(135deg,#d9
 .stone.pop{animation:stoneIn .3s cubic-bezier(.18,.85,.3,1.35) both}
 @keyframes stoneIn{from{opacity:.15;transform:translate(-50%,-50%) scale(.35)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
 .stone.last::after{content:"";position:absolute;left:50%;top:50%;width:24%;aspect-ratio:1/1;border-radius:50%;transform:translate(-50%,-50%);background:var(--accent);box-shadow:0 0 7px rgba(var(--glow),.9)}
-.stone.win{animation:winPulse 1.5s ease-in-out infinite}
-.stone.win::after{content:"";position:absolute;inset:-18%;border-radius:50%;border:1.5px solid rgba(var(--glow),.85);animation:winRing 1.5s ease-out infinite}
-@keyframes winPulse{0%,100%{box-shadow:0 0 0 1px rgba(var(--glow),.5),0 0 14px 2px rgba(var(--glow),.35)}50%{box-shadow:0 0 0 2px rgba(var(--glow),.95),0 0 24px 8px rgba(var(--glow),.6)}}
+.stone.win{animation:winGlow 1.6s ease-in-out infinite}
+.stone.win::after{content:"";position:absolute;inset:-18%;border-radius:50%;border:1.5px solid rgba(var(--glow),.85);animation:winRing 1.6s ease-out infinite}
+@keyframes winGlow{0%,100%{filter:drop-shadow(0 0 2px rgba(var(--glow),.45))}50%{filter:drop-shadow(0 0 9px rgba(var(--glow),.95))}}
 @keyframes winRing{0%{transform:scale(.8);opacity:.9}100%{transform:scale(1.35);opacity:0}}
 .ripple{position:absolute;width:5.7333%;aspect-ratio:1/1;border-radius:50%;transform:translate(-50%,-50%);border:2px solid rgba(var(--glow),.9);animation:rip .6s cubic-bezier(.2,.7,.3,1) forwards}
 @keyframes rip{0%{opacity:.85;transform:translate(-50%,-50%) scale(.4)}100%{opacity:0;transform:translate(-50%,-50%) scale(3)}}
@@ -943,7 +943,7 @@ function endGame(winner, line, reason){
     saveStats(); renderStats();
     statsLine = '승 <b>' + stats.win + '</b> · 패 <b>' + stats.lose + '</b> · 연승 <b>' + stats.streak + '</b>';
   } else {
-    statsLine = (prefs.renju ? '렌주룰 ON' : '렌주룰 OFF') + ' · ' + G.moves.length + '수';
+    statsLine = (prefs.renju ? '렌주룰 ON' : '렌주룰 OFF');
   }
 
   const humanWon = prefs.mode === 'ai' ? (winner === prefs.humanColor) : false;
