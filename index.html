@@ -1743,6 +1743,7 @@ function undo(){
   G.aim = -1;
   renderAll();
   updateInfobar();
+  pushTalk('sys', '무르기 · ' + G.moves.length + '수로 돌아갔습니다');
   if (prefs.mode === 'ai' && G.turn !== prefs.humanColor) maybeAI();
 }
 
